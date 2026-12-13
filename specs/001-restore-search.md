@@ -1,7 +1,7 @@
 # 001: Restore search
 
 **Type:** Bug | **Priority:** P0 (the site's main feature is down)
-**Status:** Code written on `fix/restore-search`, awaiting review
+**Status:** Done, live since 2026-12-13
 
 ## Problem
 Every question on the live site fails with "Unsafe SQL detected. Please rephrase your
@@ -38,15 +38,15 @@ question.", including the site's own examples (4 of 4 on 2026-12-13).
 - [x] Code and tests (requirements 1 to 7)
 - [x] Owner: add $5 to $10 of OpenAI credit
 - [x] Run `evals/run.py` (2026-12-13, final prompt: 12, 12 and 11 of 12)
-- [ ] Owner: review, merge and deploy
-- [ ] Retest the example questions on the live site
+- [x] Owner: review, merge and deploy
+- [x] Retest the example questions on the live site
 
 ## Acceptance criteria
 - [x] Tests pass without network access, AWS or an OpenAI key
 - [x] At least 11 of 12 accuracy questions pass, including all of the join questions
-- [ ] All example questions on the home page return rows on the live site
+- [x] All example questions on the home page return rows on the live site
 
 ## Out of scope
 - Lookup without AI (spec 002)
 - Rate limiting `/ask`. Prepaid credit with auto-recharge off caps the spend for now.
-- Wrong source data: deer harvest 2020 and deer population 2021-2022 (pipeline repo)
+- Wrong source data: deer harvest 2020 and deer population 2021-2024 (pipeline spec 003)

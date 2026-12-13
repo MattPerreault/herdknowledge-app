@@ -6,7 +6,7 @@ Calls the real OpenAI API (a fraction of a cent per question), so it is not part
     python -m evals.run path/to/herd_data.duckdb --check-answers   # no API calls
 
 A question passes when every expected value appears in the query's result.
-Deer harvest for 2020 and deer population for 2021-2022 are left out: that data is wrong.
+Deer harvest for 2020 and deer population for 2021-2024 were wrong until pipeline spec 003.
 """
 
 import os
