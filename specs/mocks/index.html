@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HerdKnowledge mocks</title>
+<meta name="claude:search" content="A clickable mock-up of a Colorado big game statistics site. Pick elk, deer or pronghorn, choose harvest, hunters, success rate or herd size, and tap a game unit on the state map to see its figures and its herd's range. Switch between three layouts: map first, ask first, and a map whose questions and rankings share one table. Cream, forest green and rust colours.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#faecd3;--card:#fffaf0;--ink:#2b2f2c;--soft:#5f5a4e;--green:#4b6043;--dark:#2f3f2a;--tan:#cdaa7d;--rust:#a94f2a;--line:#e0cba6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,dd{font-variant-numeric:lining-nums}h1,h2,h3{font-family:"Zilla Slab",Georgia,serif;line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding-inline:16px}
+#mockbar{background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+#mockbar .wrap{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding-block:6px}
+#mockbar a{color:var(--ink);padding:10px 4px;text-decoration:none;border-bottom:3px solid transparent}
+#mockbar a[aria-current]{font-weight:700;border-color:var(--rust)}
+#mockbar span{color:var(--soft);margin-left:auto}
+header{background:var(--green)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:10px}
+header img{height:36px;width:auto;display:block}
+header nav a{color:#fff;margin-left:18px;text-decoration:none;padding:10px 0;display:inline-block}
+main{padding-block:16px 40px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);grid-template-areas:"pick" "map" "info" "ask" "list"}
+body.ask main{grid-template-areas:"ask" "pick" "map" "info" "list"}
+#pick{grid-area:pick;display:grid;gap:10px}
+#map{grid-area:map}#info{grid-area:info}#ask{grid-area:ask}#list{grid-area:list}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button{display:flex;align-items:center;justify-content:center;gap:8px;height:60px;border:2px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;padding:4px 6px}
+.seg img{height:46px;width:auto}
+.seg button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row label{flex:1 1 0;font-size:14px;color:var(--soft)}
+select,input{width:100%;height:46px;border:1px solid var(--tan);border-radius:10px;background:#fff;padding:0 12px;font-size:16px;color:var(--ink);display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+#map{padding:0;overflow:hidden;position:relative}
+#map h2{font-size:20px;padding:14px 16px 0}
+#svg{display:block;width:100%;aspect-ratio:768/567;background:#f3e2c2;margin-top:10px}
+#svg path{stroke:#fffaf0;vector-effect:non-scaling-stroke;stroke-width:1;cursor:pointer}
+#svg path.hl{stroke:var(--rust);stroke-width:3}
+#svg text{pointer-events:none;paint-order:stroke;stroke:#fffaf0;fill:#222;text-anchor:middle;font-weight:600}
+.zoom{position:absolute;right:10px;top:56px;display:grid;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--tan);background:#fff;font-size:22px;line-height:1}
+#legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 16px 14px;font-size:14px}
+#legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:5px;border:1px solid #0002}
+#tip{position:fixed;pointer-events:none;background:var(--dark);color:#fff;padding:6px 10px;border-radius:8px;font-size:14px;z-index:5;max-width:240px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+#info h2{font-size:28px}
+.sub{color:var(--soft);margin:2px 0 12px}
+.figs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 14px}
+.figs dt{font-size:14px;color:var(--soft);line-height:1.25}.figs dd{margin:0;font:700 26px/1.1 "Zilla Slab",serif}
+.bar{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:15px;min-height:26px}
+.bar b{height:12px;background:#8fa383;border-radius:0 4px 4px 0;display:block;min-width:2px}
+.bar.now b{background:var(--green)}.bar.now{font-weight:700}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+#list .bar{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 64px;width:100%;border:0;background:none;text-align:left;min-height:44px;border-bottom:1px solid var(--line);padding:0}
+h3{font-size:18px;margin:4px 0 6px}
+.note{font-size:14px;color:var(--soft);margin:12px 0 0}
+.warn{background:#fff;border:2px solid var(--rust);border-radius:10px;padding:8px 12px;font-size:15px;margin:0 0 12px}
+.ghost{border:1px solid var(--tan);background:#fff;border-radius:10px;min-height:44px;padding:6px 14px;font-weight:600}
+.go{background:var(--rust);color:#fff;border:0;border-radius:10px;height:46px;padding:0 20px;font-weight:700}
+#ask form{display:flex;gap:8px;margin:8px 0 10px}
+#ask h2{font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1px solid var(--tan);background:#fff;border-radius:22px;min-height:44px;padding:6px 14px;text-align:left;line-height:1.25}
+#answer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+#answer p{margin:0 0 8px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+body.ask #ask{background:var(--green);border-color:var(--green);color:#fff;padding:22px 16px}
+body.ask #ask h2{font-size:clamp(26px,5vw,36px)}
+body.ask #ask .chips button{color:var(--ink)}
+body.ask #answer{background:var(--card);color:var(--ink);border-radius:10px;padding:14px;border:0}
+#work{display:none;grid-area:work;padding:0;overflow:hidden}
+body.join #ask,body.join #list{display:none}body.join #work{display:block}
+body.join main{grid-template-areas:"pick" "map" "info" "work"}
+#wq{background:var(--green);color:#fff;padding:18px 16px}
+#wq h2{font-size:24px}#wq form{display:flex;gap:8px;margin:10px 0}#wq .chips button{color:var(--ink)}
+#wt{padding:16px}#wt .top{align-items:center;margin-bottom:4px}#wt h3{font-size:20px;margin:0}
+#wt p{margin:4px 0 10px;max-width:70ch}
+#wt th button{border:0;background:none;font-weight:700;min-height:44px;padding:0;width:100%;text-align:inherit}
+#wt th[aria-sort] button{color:var(--rust)}
+#wt td button{border:0;background:none;padding:0;min-height:40px;text-align:left;font-weight:600;text-decoration:underline;text-decoration-color:var(--tan);text-underline-offset:3px;width:100%}
+#wt tr.sel td{background:#f6dcc6}#wt td.rk,#wt th.rk{width:2.6em;text-align:left;color:var(--soft)}
+#wt tr.gap td{border-top:2px dashed var(--tan)}
+#wt .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:699px){#wt .wide{display:none}}@media(min-width:900px){#tomap{display:none}}
+footer{font-size:14px;color:var(--soft);padding-bottom:40px}
+@media(max-width:420px){.seg button{flex-direction:column;height:84px;gap:0}.seg img{height:44px}}
+@media(min-width:900px){
+ header img{height:44px}
+ main{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);align-items:start;grid-template-areas:"pick pick" "map info" "map ask" "list list";grid-template-rows:auto auto 1fr auto}
+ body.ask main{grid-template-areas:"ask ask" "pick pick" "info map" "list map";grid-template-columns:minmax(320px,1fr) minmax(0,1.4fr);grid-template-rows:auto auto auto 1fr}
+ body.join main{grid-template-areas:"pick pick" "map info" "work work";grid-template-rows:auto}
+ #wq{padding:22px 20px}#wt{padding:18px 20px}
+ #pick{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
+ body:not(.ask) #bars{columns:2;column-gap:40px}#list .bar{break-inside:avoid}
+}
+</style></head><body>
+<div id="mockbar"><div class="wrap"><a href="#map-first">A: map first</a><a href="#ask-first">B: ask first</a><a href="#joined">C: map first, joined up</a><span>Mock-up with real 2019–2024 CPW data</span></div></div>
+<header><div class="wrap"><img src="brand_name.png" alt="HerdKnowledge"><nav><a href="#about-mock">About</a></nav></div></header>
+<main class="wrap">
+<section id="pick" aria-label="Choose data"><div class="seg" id="species"></div>
+<div class="row"><label for="metric" style="flex-grow:1.5">Show<select id="metric"><option value="0">Harvest</option><option value="1">Hunters</option><option value="2">Success rate</option><option value="herd">Herd size</option></select></label>
+<label for="year">Year<select id="year"></select></label><label for="unit">Unit<input id="unit" inputmode="numeric" placeholder="e.g. 10" autocomplete="off"></label></div></section>
+<section id="map" class="card"><h2 id="mtitle">Loading the map…</h2><svg id="svg" viewBox="0 0 768 567" role="group" aria-label="Map of Colorado game management units"></svg>
+<div class="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div><div id="legend"></div></section>
+<section id="info" class="card" aria-live="polite"></section>
+<section id="ask" class="card"><h2>Compare or ask a question</h2><form id="f"><input id="q" aria-label="Your question" placeholder="Which units are getting better?" autocomplete="off"><button class="go">Ask</button></form><div class="chips" id="chips"></div><div id="answer" hidden></div></section>
+<section id="list" class="card"><h2 id="ltitle" style="font-size:20px;margin-bottom:6px"></h2><div id="bars"></div><button class="ghost" id="more" style="margin-top:12px"></button></section>
+<section id="work" class="card"><div id="wq"><h2 id="wh">Compare or ask a question</h2><form id="wf"><input id="wi" aria-label="Your question" autocomplete="off"><button class="go">Ask</button></form><div class="chips" id="wc"></div></div><div id="wt" aria-live="polite"></div></section>
+</main>
+<footer class="wrap" id="about-mock">Statistics and unit boundaries: Colorado Parks and Wildlife. Archery seasons only. Boundaries are simplified for display, so check CPW's maps before you hunt.</footer>
+<div id="tip" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),n=v=>v==null?'–':Math.round(v).toLocaleString('en-US');
+const YEARS=[2019,2020,2021,2022,2023,2024],RAMP=['#e3e6cf','#b9c5a3','#8ca078','#5f7a52','#34502f'],NONE='#efdfc0';
+const SP={elk:['Elk','bull_elk.png','Bulls per 100 cows'],deer:['Deer','mule_deer.png','Bucks per 100 does'],pronghorn:['Pronghorn','pronghorn.png','Bucks per 100 does']};
+const LABEL={0:'harvest',1:'hunters',2:'success rate',herd:'herd size'};
+const s={sp:'elk',m:'0',y:2024,u:null,hl:[],all:false};let D,paths={},vb=[0,0,768,567],drag=null;
+const herdOf=(u,sp=s.sp,y=s.y)=>D.herds[sp+y].find(h=>h[3].includes(+u));
+const hname=h=>{const x=/^DAU_(.*)/.exec(h[0]);return x?'Herd '+x[1].replace(/\*/g,''):h[0]||'Unnamed herd'};
+const val=(u,y=s.y,m=s.m)=>m==='herd'?herdOf(u,s.sp,y)?.[1]:D.harvest[s.sp+y][u]?.[m];
+const fmt=(v,m=s.m)=>v==null?'–':m==='2'?v+'%':n(v);
+const wrong=()=>s.sp==='deer'&&(s.m==='herd'?s.y>2020:s.y===2020);
+const sum=(i,y=s.y)=>Object.values(D.harvest[s.sp+y]).reduce((a,r)=>a+r[i],0);
+const state=(y,m=s.m)=>m==='herd'?D.herds[s.sp+y].reduce((a,h)=>a+(h[1]||0),0):m==='2'?Math.round(100*sum(0,y)/sum(1,y)):sum(+m,y);
+function view(){const[x,y,w,h]=vb;$('svg').setAttribute('viewBox',vb.join(' '));$('svg').style.touchAction=w<760?'none':'auto';
+ const k=w/($('svg').clientWidth||700),t=[];
+ if(w>420)for(const[c,a,b]of D.cities){if($('svg').clientWidth<520&&['Fort Collins','Alamosa','Gunnison','Pueblo'].includes(c))continue;const end=c==='Grand Junction'||c==='Durango';t.push(`<circle cx="${a}" cy="${b}" r="${3*k}" fill="#222" pointer-events="none"/><text x="${a+(end?-4*k:0)}" y="${b-7*k}" font-size="${13*k}" stroke-width="${3.5*k}" ${end?'style="text-anchor:start"':''}>${c}</text>`)}
+ else for(const[u,g]of Object.entries(D.units))if((g.b[2]-g.b[0])/k>30)t.push(`<text x="${g.c[0]}" y="${g.c[1]+4*k}" font-size="${13*k}" stroke-width="${3*k}">${u}</text>`);
+ $('lab').innerHTML=t.join('')}
+function zoom(f,cx=vb[0]+vb[2]/2,cy=vb[1]+vb[3]/2){const w=Math.min(768,Math.max(90,vb[2]*f)),h=w*567/768;vb=[Math.max(0,Math.min(768-w,cx-w/2)),Math.max(0,Math.min(567-h,cy-h/2)),w,h];view()}
+function fit(us){const b=us.map(u=>D.units[u]?.b).filter(Boolean);if(!b.length)return;const x=Math.min(...b.map(v=>v[0])),y=Math.min(...b.map(v=>v[1])),X=Math.max(...b.map(v=>v[2])),Y=Math.max(...b.map(v=>v[3]));const w=Math.min(768,Math.max(230,(X-x)*1.7,(Y-y)*1.7*768/567));vb[2]=w;vb[3]=w*567/768;zoom(1,(x+X)/2,(y+Y)/2)}
+function bars(get){const v=YEARS.map(y=>[y,get(y)]),mx=Math.max(1,...v.map(a=>a[1]||0));return v.map(([y,a])=>`<div class="bar ${y===s.y?'now':''}"><span>${y}</span><b style="width:${100*(a||0)/mx}%"></b><span>${fmt(a)}</span></div>`).join('')}
+function draw(){
+ const name=SP[s.sp][0],vals=Object.keys(D.units).map(u=>val(u)).filter(v=>v>0).sort((a,b)=>a-b),cut=[.2,.4,.6,.8].map(q=>vals[Math.floor(q*(vals.length-1))]),bin=v=>v==null?-1:cut.filter(c=>v>c).length;
+ const herd=s.u&&herdOf(s.u),on=new Set((s.hl.length?s.hl:s.u?(s.m==='herd'&&herd?herd[3]:[s.u]):[]).map(String));
+ for(const[u,p]of Object.entries(paths)){const b=bin(val(u));p.setAttribute('fill',b<0?NONE:RAMP[b]);p.classList.toggle('hl',on.has(u));if(on.has(u))$('shapes').append(p)}
+ $('mtitle').textContent=`${name} ${LABEL[s.m]}${s.m==='herd'?'':' by unit'}, ${s.y}`;
+ const e=[0,...cut,vals.at(-1)];$('legend').innerHTML=RAMP.map((c,i)=>e[i+1]>e[i]||i===0?`<span><i style="background:${c}"></i>${i?fmt(e[i]+1)+' to ':'Up to '}${fmt(e[i+1])}</span>`:'').join('')+`<span><i style="background:${NONE}"></i>No data</span>`;
+ const w=wrong()?`<p class="warn"><strong>Being corrected.</strong> Some ${s.sp} numbers for this year don't match CPW's report yet.</p>`:'';
+ if(s.u){const r=D.harvest[s.sp+s.y][s.u];$('info').innerHTML=`<div class="top"><h2>Unit ${s.u}</h2><button class="ghost" id="clear">Whole state</button></div><p class="sub">${esc(D.units[s.u].county)} County, ${name.toLowerCase()}, ${s.y}</p>${w}
+ <dl class="figs"><div><dt>Harvest</dt><dd>${n(r?.[0])}</dd></div><div><dt>Hunters</dt><dd>${n(r?.[1])}</dd></div><div><dt>Success, per CPW</dt><dd>${r?r[2]+'%':'–'}</dd></div></dl>
+ <h3>Unit ${s.u} ${LABEL[s.m]} by year</h3>${bars(y=>val(s.u,y))}
+ ${herd?`<h3 style="margin-top:16px">${esc(hname(herd))} herd</h3><dl class="figs"><div><dt>Herd size after the hunt</dt><dd>${n(herd[1])}</dd></div><div><dt>${SP[s.sp][2]}</dt><dd>${n(herd[2])}</dd></div><div><dt>Units in its range</dt><dd>${herd[3].length}</dd></div></dl><button class="ghost" id="range">Show the herd's range</button><p class="note">The estimate covers the whole herd, in ${herd[3].length>1?'units':'unit'} ${herd[3].join(', ')}.</p>`:`<p class="note">CPW lists no ${s.sp} herd estimate for this unit in ${s.y}.</p>`}`;
+  $('clear').onclick=()=>{s.u=null;s.hl=[];$('unit').value='';zoom(99);draw()};if(joined()){const b=document.createElement('button');b.className='ghost';b.id='askunit';b.textContent=`Ask about unit ${s.u}`;b.style.margin='8px 0 0';const t0=$('range');if(t0)t0.style.margin='8px 8px 0 0';b.onclick=()=>$('work').scrollIntoView({block:'start'});const t=$('range');t?t.after(b):$('info').append(b)}if(herd)$('range').onclick=()=>{s.hl=[];s.m='herd';$('metric').value='herd';fit(herd[3]);draw();$('map').scrollIntoView({block:'nearest'})}}
+ else $('info').innerHTML=`<h2>Colorado ${name.toLowerCase()}</h2><p class="sub">Statewide, archery, ${s.y}</p>${w}<dl class="figs"><div><dt>Harvest</dt><dd>${n(sum(0))}</dd></div><div><dt>Hunters</dt><dd>${n(sum(1))}</dd></div><div><dt>Herd size</dt><dd>${n(state(s.y,'herd'))}</dd></div></dl><h3>Statewide ${LABEL[s.m]} by year</h3>${bars(y=>state(y))}<p class="note">Tap a unit on the map, or type its number, to see its figures and herd.</p>`;
+ const rows=s.m==='herd'?D.herds[s.sp+s.y].map(h=>[hname(h),h[1],h[3][0]]):Object.keys(D.harvest[s.sp+s.y]).map(u=>['Unit '+u,val(u),u]);rows.sort((a,b)=>(b[1]||0)-(a[1]||0));const mx=rows[0][1]||1;
+ $('ltitle').textContent=s.m==='herd'?`${s.all?'All':'Largest'} herds, ${s.y}`:`${s.all?'All':'Top'} units by ${LABEL[s.m]}, ${s.y}`;
+ $('bars').innerHTML=rows.slice(0,s.all?999:10).map(r=>`<button class="bar now" data-u="${r[2]}"><span>${esc(r[0])}</span><b style="width:${100*(r[1]||0)/mx}%"></b><span>${fmt(r[1])}</span></button>`).join('');
+ $('more').textContent=s.all?'Show the top 10':`Show all ${rows.length}`;
+ if(joined())drawJoined();for(const b of $('species').children)b.setAttribute('aria-pressed',b.dataset.s===s.sp);view()}
+const joined=()=>document.body.classList.contains('join');
+const c={ans:null,sort:null,all:false};
+const low=()=>SP[s.sp][0].toLowerCase();
+const unitRow=(u,y=s.y)=>{const a=D.harvest[s.sp+y][u];return [+u,a?.[0],a?.[1],a?.[2]]};
+const went=(a,b)=>a===b?`stayed at ${n(a)}`:`${b>a?'rose':'fell'} from ${n(a)} to ${n(b)}`;
+const UC=[['Unit'],['Harvest'],['Hunters'],['Success','%']];
+function questions(){const sp=low(),q=[];
+ if(s.u){const u=s.u,h=herdOf(u);
+  q.push([`How has unit ${u} changed since 2019?`,()=>{const a=D.harvest[s.sp+2019][u],b=D.harvest[s.sp+2024][u];return{text:a&&b?`Harvest ${went(a[0],b[0])} between 2019 and 2024. Hunter numbers ${went(a[1],b[1])}.`:`CPW doesn't list ${sp} harvest for this unit in both 2019 and 2024.`,cols:[['Year'],['Harvest'],['Hunters'],['Success','%'],['Herd size','','wide']],rows:YEARS.map(y=>[y,...unitRow(u,y).slice(1),herdOf(u,s.sp,y)?.[1]]),hl:[u]}}]);
+  if(h&&h[3].length>1)q.push([`How do units in the ${hname(h)} herd's range compare?`,()=>{const rows=h[3].map(x=>unitRow(x)).filter(x=>x[1]!=null).sort((a,b)=>b[3]-a[3]);const me=D.harvest[s.sp+s.y][u]?.[2],top=rows[0]?.[3],best=rows.filter(x=>x[3]===top).map(x=>x[0]);return{text:!rows.length?'CPW lists no harvest for these units.':!top?`No ${sp} were harvested in this range in ${s.y}.`:`${best.length>1?'Units '+best.join(' and '):'Unit '+best[0]} had the highest success rate in this range in ${s.y}, at ${top}%.${me==null?` CPW lists no harvest for unit ${u}.`:best.includes(+u)?'':` Unit ${u} had ${me}%.`}`,cols:UC,rows,hl:h[3],units:true}}]);
+  q.push([`How does unit ${u} compare with the whole state?`,()=>{const a=unitRow(u),p=state(s.y,'2');return{text:a[3]==null?`CPW lists no ${sp} harvest for unit ${u} in ${s.y}.`:`Hunters in unit ${u} had a ${a[3]}% success rate, against ${p}% statewide.`,cols:[['Area'],['Harvest'],['Hunters'],['Success','%']],rows:[['Unit '+u,...a.slice(1)],['Colorado',sum(0),sum(1),p]],hl:[u]}}])}
+ else{
+  q.push([`Which 5 units had the most ${sp} hunters in ${s.y}?`,()=>{s.m='1';const rows=Object.keys(D.harvest[s.sp+s.y]).map(u=>unitRow(u)).sort((a,b)=>b[2]-a[2]).slice(0,5);return{text:`Unit ${rows[0][0]} had the most, with ${n(rows[0][2])} hunters.`,cols:UC,rows,hl:rows.map(x=>x[0]),units:true,state:true}}]);
+  q.push([`Where has ${sp} harvest grown most since 2019?`,()=>{s.m='0';const A=D.harvest[s.sp+2019],B=D.harvest[s.sp+2024],rows=Object.keys(B).filter(u=>A[u]).map(u=>[+u,A[u][0],B[u][0],B[u][0]-A[u][0]]).sort((a,b)=>b[3]-a[3]).slice(0,5);return{text:`Unit ${rows[0][0]} grew the most, from ${n(rows[0][1])} in 2019 to ${n(rows[0][2])} in 2024.`,cols:[['Unit'],['2019'],['2024'],['Change','+']],rows,hl:rows.map(x=>x[0]),units:true,state:true}}]);
+  q.push([`Where is the largest ${sp} herd?`,()=>{s.m='herd';const h=[...D.herds[s.sp+s.y]].sort((a,b)=>(b[1]||0)-(a[1]||0))[0];return{text:`The ${hname(h)} herd, at ${n(h[1])} ${sp} after the ${s.y} hunt. It ranges over ${h[3].length} unit${h[3].length>1?'s':''}, outlined on the map.`,cols:UC,rows:h[3].map(x=>unitRow(x)),hl:h[3],units:true}}])}
+ return q}
+function runQ(q){const f=questions().find(x=>x[0]===q);$('wi').value=q;c.sort=null;
+ if(f){const a=f[1]();c.ans={q,...a};s.hl=a.hl.map(String);$('metric').value=s.m;if(a.state)zoom(99);else fit(a.hl)}
+ else c.ans={q,text:'This mock-up only answers the suggested questions. The real site would send yours to the AI and put the answer here.',cols:[],rows:[]};
+ draw();if(innerWidth<900)$('wt').scrollIntoView({block:'start'})}
+function reset(){c.ans=null;c.sort=null;$('wi').value=''}
+function drawJoined(){
+ $('wh').textContent=s.u?`Ask about unit ${s.u}`:'Compare or ask a question';$('wi').placeholder=s.u?`Is unit ${s.u} getting better?`:'Which units are getting better?';
+ $('wc').innerHTML=questions().map(x=>`<button type="button">${esc(x[0])}</button>`).join('');
+ let cols,rows,title,text='',rank=false,us=[];const herd=s.m==='herd';
+ if(c.ans){({cols,text}=c.ans);title=c.ans.q;rows=c.ans.rows.map(v=>({v,u:c.ans.units?v[0]:null}))}
+ else{rank=true;
+  if(herd){cols=[['Herd'],['Herd size'],[s.sp==='elk'?'Bulls per 100 cows':'Bucks per 100 does','','wide'],['Units']];rows=D.herds[s.sp+s.y].map(h=>({v:[hname(h),h[1],h[2],h[3].length],u:h[3][0],us:h[3]}))}
+  else{cols=[...UC,['Herd','','wide']];rows=Object.keys(D.harvest[s.sp+s.y]).map(u=>({v:[...unitRow(u),herdOf(u)?hname(herdOf(u)):'–'],u:+u}))}
+  title=herd?`${SP[s.sp][0]} herds, ${s.y}`:`${SP[s.sp][0]} units, ${s.y}`}
+ const def=herd?1:+s.m+1,so=c.sort||(rank?[def,-1]:null);
+ if(so)rows.sort((a,b)=>{const x=a.v[so[0]],y=b.v[so[0]];return x==null?1:y==null?-1:(typeof x==='string'||typeof y==='string'?String(x).localeCompare(String(y)):x-y)*so[1]});
+ const sel=x=>s.u&&(x.us?x.us.includes(s.u):x.u===s.u);let show=rows.map((x,i)=>({...x,i}));const total=show.length;
+ if(rank&&!c.all){const k=show.findIndex(sel);const own=k>=10?[{...show[k],gap:true}]:[];show=[...show.slice(0,10),...own]}
+ const f=(v,k)=>v==null?'–':typeof v==='string'?esc(v):k==='%'?v+'%':k==='+'?(v>0?'+':'')+n(v):cols[0][0]==='Year'&&v>2000&&v<2100?v:n(v);
+ const left=k=>k[0]==='Herd'||k===cols[0]?'text-align:left;':'';
+ $('wt').innerHTML=`<div class="top"><h3>${esc(title)}</h3></div>${wrong()||(s.sp==='deer'&&c.ans&&cols[0]?.[0]==='Year')?`<p class="warn"><strong>Being corrected.</strong> Some deer numbers here don't match CPW's report yet.</p>`:''}${text?`<p>${esc(text)}</p>`:''}
+ ${cols.length?`<table><thead><tr>${rank?'<th class="rk">#</th>':''}${cols.map((k,i)=>`<th class="${k[2]||''}" style="${left(k)}" ${so&&so[0]===i?`aria-sort="${so[1]<0?'descending':'ascending'}"`:''}><button data-c="${i}">${k[0]}${so&&so[0]===i?(so[1]<0?' ↓':' ↑'):''}</button></th>`).join('')}</tr></thead><tbody>${show.map(x=>`<tr class="${sel(x)?'sel':''} ${x.gap?'gap':''}">${rank?`<td class="rk">${x.i+1}</td>`:''}${x.v.map((v,i)=>`<td class="${cols[i][2]||''}" style="${left(cols[i])}">${i===0&&x.u!=null?`<button data-u="${x.u}">${f(v,cols[i][1])}</button>`:f(v,cols[i][1])}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+ <div class="acts">${rank?`<button class="ghost" data-a="all">${c.all?'Show the top 10':`Show all ${total}`}</button>`:`<button class="ghost" data-a="back">Back to all ${herd?'herds':'units'}</button>`}<button class="ghost" id="tomap" data-a="map">See on the map</button></div>`}
+function pick(u,z=true){s.u=+u;s.hl=[];$('unit').value=u;if(z)fit(s.m==='herd'&&herdOf(u)?herdOf(u)[3]:[u]);draw()}
+function set(sp,m,y){s.sp=sp;s.m=m;s.y=y;s.u=null;$('metric').value=m;$('year').value=y;$('unit').value=''}
+const ASK={
+'Which 5 units had the most elk hunters in 2024?':()=>{set('elk','1',2024);const t=Object.entries(D.harvest.elk2024).sort((a,b)=>b[1][1]-a[1][1]).slice(0,5);s.hl=t.map(r=>r[0]);zoom(99);return `<p>Unit <strong>${t[0][0]}</strong> had the most, with ${n(t[0][1][1])} hunters. All five are outlined on the map.</p><table><tr><th>Unit</th><th>Hunters</th><th>Harvest</th><th>Success</th></tr>${t.map(r=>`<tr><td>${r[0]}</td><td>${n(r[1][1])}</td><td>${n(r[1][0])}</td><td>${r[1][2]}%</td></tr>`).join('')}</table>`},
+'Compare elk harvest in units 10 and 12':()=>{set('elk','0',2024);s.hl=['10','12'];fit([10,12]);return `<p>Unit 12 has the larger harvest, but unit 10 has the higher success rate in every year shown.</p><table><tr><th>Year</th><th>10</th><th>10 success</th><th>12</th><th>12 success</th></tr>${YEARS.map(y=>{const a=D.harvest['elk'+y][10],b=D.harvest['elk'+y][12];return `<tr><td>${y}</td><td>${n(a?.[0])}</td><td>${a?a[2]+'%':'–'}</td><td>${n(b?.[0])}</td><td>${b?b[2]+'%':'–'}</td></tr>`}).join('')}</table>`},
+'Where is the Bears Ears elk herd?':()=>{set('elk','herd',2024);const h=D.herds.elk2024.find(h=>/bears ears/i.test(h[0]));s.hl=h[3].map(String);fit(h[3]);return `<p>The <strong>${esc(hname(h))}</strong> herd ranges over units ${h[3].join(', ')}. CPW estimated ${n(h[1])} elk after the 2024 hunt, with ${n(h[2])} bulls per 100 cows.</p>`}};
+function ask(q){const a=$('answer');a.hidden=false;$('q').value=q;if(ASK[q]){a.innerHTML=ASK[q]();draw();if(innerWidth<900)a.scrollIntoView({block:'nearest'})}else a.innerHTML='<p>This mock-up only answers the three examples above. The real site would send your question to the AI.</p>'}
+function route(){if(location.hash==='#about-mock')return;const v=['#map-first','#ask-first'].includes(location.hash)?location.hash:'#joined';document.body.classList.toggle('ask',v==='#ask-first');document.body.classList.toggle('join',v==='#joined');s.hl=[];reset();document.querySelectorAll('#mockbar a').forEach(a=>a.hash===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));if(D)draw()}
+addEventListener('hashchange',route);route();
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+ $('species').innerHTML=Object.entries(SP).map(([k,v])=>`<button data-s="${k}"><img src="${v[1]}" alt="">${v[0]}</button>`).join('');
+ $('year').innerHTML=YEARS.map(y=>`<option>${y}</option>`).reverse().join('');
+ $('svg').innerHTML='<g id="shapes">'+Object.entries(D.units).map(([u,g])=>`<path data-u="${u}" d="${g.d}"/>`).join('')+'</g><g id="lab"></g>';
+ document.querySelectorAll('#shapes path').forEach(p=>paths[p.dataset.u]=p);
+ $('chips').innerHTML=Object.keys(ASK).map(q=>`<button type="button">${q}</button>`).join('');
+ $('species').onclick=e=>{const b=e.target.closest('button');if(b){s.sp=b.dataset.s;s.hl=[];reset();$('answer').hidden=true;draw()}};
+ $('metric').onchange=e=>{s.m=e.target.value;s.hl=[];reset();draw()};$('year').onchange=e=>{s.y=+e.target.value;s.hl=[];reset();draw()};
+ $('unit').onchange=e=>{const u=parseInt(e.target.value,10);if(D.units[u])pick(u);else if(e.target.value){e.target.setCustomValidity('No such unit in Colorado');e.target.reportValidity();e.target.setCustomValidity('')}};
+ $('bars').onclick=e=>{const b=e.target.closest('button');if(b){pick(b.dataset.u);$('map').scrollIntoView({block:'start'})}};
+ $('more').onclick=()=>{s.all=!s.all;draw()};$('chips').onclick=e=>{if(e.target.tagName==='BUTTON')ask(e.target.textContent)};
+ $('wc').onclick=e=>{if(e.target.tagName==='BUTTON')runQ(e.target.textContent)};$('wf').onsubmit=e=>{e.preventDefault();const q=$('wi').value.trim();if(q)runQ(q)};
+ $('wt').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset;if(t.u){pick(t.u);if(innerWidth<900)$('map').scrollIntoView({block:'start'})}else if(t.c){const i=+t.c,cur=c.sort||(c.ans?[]:[s.m==='herd'?1:+s.m+1,-1]);c.sort=[i,cur[0]===i?-cur[1]:i?-1:1];drawJoined()}else if(t.a==='all'){c.all=!c.all;drawJoined()}else if(t.a==='back'){s.hl=[];reset();draw()}else if(t.a==='map')$('map').scrollIntoView({block:'start'})};
+ $('f').onsubmit=e=>{e.preventDefault();ask($('q').value.trim())};$('zin').onclick=()=>zoom(.6);$('zout').onclick=()=>zoom(1.7);
+ const v=$('svg');
+ v.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,b:[...vb],m:false,u:e.target.dataset?.u}};
+ v.onpointermove=e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6)drag.m=true;if(drag.m&&vb[2]<760){const k=vb[2]/v.clientWidth;zoom(1,drag.b[0]+drag.b[2]/2-dx*k,drag.b[1]+drag.b[3]/2-dy*k)}}
+  const u=e.target.dataset?.u,t=$('tip');if(e.pointerType==='mouse'&&u&&!drag?.m){const h=herdOf(u);t.hidden=false;t.textContent=`Unit ${u}: ${fmt(val(u))}${s.m==='herd'&&h?', '+hname(h)+' herd':' '+(s.m==='0'?'harvested':s.m==='1'?'hunters':s.m==='2'?'success':'')}`;t.style.left=Math.min(e.clientX+14,innerWidth-250)+'px';t.style.top=e.clientY+16+'px'}else t.hidden=true};
+ v.onpointerleave=()=>{$('tip').hidden=true;drag=null};v.onpointercancel=()=>drag=null;
+ v.onpointerup=()=>{const g=drag;drag=null;if(g&&!g.m&&g.u)pick(g.u)};
+ const ro=new ResizeObserver(()=>view());ro.observe(v);draw()
+}).catch(()=>{$('mtitle').textContent="The map data didn't load. Refresh to try again."});
+}
+</script></body></html>
