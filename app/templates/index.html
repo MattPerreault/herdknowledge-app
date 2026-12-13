@@ -146,10 +146,10 @@
       input.value = text;
     }
 
-    document.body.addEventListener('htmx:request', function () {
+    document.body.addEventListener('htmx:beforeRequest', function () {
       document.getElementById('spinner').classList.remove('hidden');
     });
-    document.body.addEventListener('htmx:afterOnLoad', function () {
+    document.body.addEventListener('htmx:afterRequest', function () {
       document.getElementById('spinner').classList.add('hidden');
     });
   </script>

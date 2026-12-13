@@ -1,34 +1,22 @@
-import re
+import duckdb
 
 
 BLOCKED_PHRASES = {"ignore previous", "as a language model", "simulate", "you are now"}
 
 
 def is_safe_sql(sql: str) -> bool:
-    # Normalize the SQL for consistent pattern matching
-    sql = sql.strip().lower()
+    """
+    True only for a single SELECT statement, as classified by DuckDB's own parser.
 
-    # Strip a trailing semicolon if it's there (optional but cleaner)
-    if sql.endswith(";"):
-        sql = sql[:-1]
-
-    # Destructive or dangerous SQL keywords
-    prohibited_patterns = [
-        r"\b(drop|delete|insert|update|alter|create|truncate)\b",
-        r"--",  # inline comment
-        r"/\*",  # block comment
-    ]
-
-    for pattern in prohibited_patterns:
-        if re.search(pattern, sql):
-            return False
-
-    # Reject if multiple SQL statements are present
-    if sql.count(";") > 0:
+    This gives a clear message early. The real protection is the locked-down, read-only
+    connection in app/database.py.
+    """
+    try:
+        statements = duckdb.extract_statements(sql)
+    except duckdb.Error:
         return False
 
-    # Basic sanity: must start with SELECT
-    return sql.startswith("select")
+    return len(statements) == 1 and statements[0].type == duckdb.StatementType.SELECT
 
 
 def is_safe_question(question: str) -> bool:
