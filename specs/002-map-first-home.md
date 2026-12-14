@@ -25,7 +25,7 @@ Match its look and behavior. Leave out layouts A and B and the bar that switches
 1. Species buttons, then Show, Take type, Year and Unit. Show offers hunters, harvest, success rate
    and herd size. Numbers always say which take type they are for.
 2. From 2025, CPW reports harvest by hunt and not by unit, so Show offers "OTC or draw tags" and
-   herd size instead. The page opens on the latest year with numbers by unit.
+   herd size instead. The page opens on the latest year.
 3. Years and take types come from the database, so new data appears with no code change.
 4. The page address reflects the choices, so a view can be bookmarked and shared.
 
@@ -67,7 +67,7 @@ Match its look and behavior. Leave out layouts A and B and the bar that switches
 - [x] C. Home page: choices, map and side panel (after A, B)
 - [x] D. Questions and table panel, with suggested questions (after C)
 - [x] E. Connect typed questions to `/ask` (after D)
-- [ ] F. Match the About and How to Use pages to the new look and wording (after C)
+- [x] F. Match the About and How to Use pages to the new look and wording (after C)
 
 ## Acceptance criteria
 - [x] Everything except typed questions works with `OPENAI_API_KEY` unset

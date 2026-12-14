@@ -30,7 +30,7 @@ function lookAtMap() {
 }
 
 // What the visitor has chosen. These are also kept in the page address.
-const view = { species: 'elk', show: 'hunters', take: 'archery', year: null, unit: null };
+const view = { species: 'elk', show: null, take: 'archery', year: null, unit: null };
 // What is open right now, and is forgotten when a choice changes.
 const open = { hunt: null, outline: [], answer: null, sort: null, allRows: false, allHunts: false };
 
@@ -57,7 +57,10 @@ function saveAddress() {
 
 // Not every choice exists for every species and year, so move to the nearest one that does.
 function fixChoices() {
-  if (!data.years.includes(view.year)) view.year = data.unitYears.at(-1) ?? data.years.at(-1);
+  if (!data.years.includes(view.year)) {
+    // The latest year, or the latest one that has what the address asks to show
+    view.year = data.years.findLast((year) => showOptions(data, year).includes(view.show)) ?? data.years.at(-1);
+  }
   const shows = showOptions(data, view.year);
   if (!shows.includes(view.show)) [view.show] = shows;
   const takes = data.takeTypes(view.year);
