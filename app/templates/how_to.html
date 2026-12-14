@@ -1,286 +1,89 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>How to Use – HerdKnowledge</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" typ="image/png" href="/static/icons/binos.png" />
-  <!-- Tailwind with custom colors -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/static/tailwind-config.js"></script>
-  <!-- Custom styles -->
-  <link rel="stylesheet" href="/static/styles.css" />
-</head>
+{% extends "base.html" %}
 
-<body class="bg-hk-background text-hk-text min-h-screen w-full">
+{% block title %}How to use HerdKnowledge{% endblock %}
+{% block description %}How to read the Colorado unit map, over-the-counter and draw tags, hunting pressure, success rates and herd sizes.{% endblock %}
 
-  <header class="bg-hk-primary text-white w-full border-b border-hk-secondary shadow-md">
-    <div class="w-full px-4 py-3 flex items-center justify-between max-w-screen-xl mx-auto">
-
-      <!-- Brand Name -->
-      <div class="flex items-center">
-        <a href="/">
-          <img 
-            src="/static/icons/brand_name.png" 
-            alt="HerdKnowledge Brand" 
-            class="h-12 w-auto"
-          />
-        </a>
-      </div>
-
-      <!-- Desktop Nav -->
-      <nav class="hidden sm:flex items-center gap-6 text-xl font-medium whitespace-nowrap">
-        <a href="/about" class="hover:underline text-hk-secondary">About</a>
-        <a href="/how-to" class="hover:underline text-hk-secondary">How to Use</a>
-      </nav>
-
-        <!-- Mobile Menu Button -->
-        <button id="mobile-menu-toggle" class="sm:hidden text-white focus:outline-none">
-            ☰
-        </button>
+{% block content %}
+  <main class="page reading">
+    <div class="title">
+      <img src="/static/home/map.webp" alt="">
+      <h1>How to use HerdKnowledge</h1>
     </div>
 
-    <!-- Mobile Nav Menu (hidden by default) -->
-    <div id="mobile-menu" class="sm:hidden hidden px-4 pb-4">
-        <a href="/about" class="block py-1 text-hk-secondary hover:underline">About</a>
-        <a href="/how-to" class="block py-1 text-hk-secondary hover:underline">How to Use</a>
+    <h2>Start with the map</h2>
+    <ol>
+      <li><strong>Pick an animal,</strong> then what to show, the take type and the year.</li>
+      <li><strong>Tap a unit,</strong> or type its number, to see its hunters, harvest and herd.</li>
+      <li><strong>Use the table below the map</strong> to compare units, or hunts in 2025. Tap a heading to sort.</li>
+    </ol>
+    <p>The page address changes with your choices, so you can bookmark or share any view. Try one:</p>
+    <ul>
+      <li><a href="/?species=elk&show=tags&take=archery&year=2025">Where archery elk tags are sold over the counter</a></li>
+      <li><a href="/?species=elk&show=hunters&take=rifle&year=2024">Rifle elk pressure by unit</a></li>
+      <li><a href="/?species=deer&show=success&take=muzzleloader&year=2024">Muzzleloader deer success by unit</a></li>
+      <li><a href="/?species=elk&show=herd&year=2025&unit=12">The elk herd that unit 12 belongs to</a></li>
+    </ul>
+
+    <h2>What the words mean</h2>
+    <dl class="card">
+      <dt>Unit</dt>
+      <dd>A game management unit, or GMU. Colorado is split into 186 of them, and your tag says which ones you can hunt.</dd>
+      <dt>Take type</dt>
+      <dd>What you hunt with: archery, muzzleloader or rifle. A few deer hunts are "season choice".</dd>
+      <dt>Hunters</dt>
+      <dd>How many people hunted. This is the best sign of hunting pressure.</dd>
+      <dt>Success rate</dt>
+      <dd>How many hunters out of 100 harvested an animal. Be careful with small numbers: 3 out of 3 is 100%.</dd>
+      <dt>Herd size</dt>
+      <dd>CPW's estimate after the hunting seasons. It's for the whole herd, and most herds range over several units.</dd>
+      <dt>Bulls per 100 cows</dt>
+      <dd>How many males there are for every 100 females in the herd. For deer and pronghorn, it's bucks per 100 does.</dd>
+    </dl>
+
+    <h2>Over the counter or draw</h2>
+    <p>An over-the-counter tag can simply be bought. For a draw tag, you apply and may not get one. From 2025, the map shows which units have each:</p>
+    <div class="card">
+      <p><span class="swatch" style="background:#dfbb78"></span><strong>Over the counter</strong></p>
+      <p><span class="swatch" style="background:repeating-linear-gradient(135deg,#dfbb78 0 4px,#fffaf0 4px 6px)"></span><strong>Over the counter, private land only.</strong> You need a landowner's permission.</p>
+      <p><span class="swatch" style="background:#aaa565"></span><strong>Over the counter, residents only.</strong> Nonresidents need a different tag.</p>
+      <p><span class="swatch" style="background:#5f7a52"></span><strong>Draw only</strong></p>
     </div>
+    <p>Rules change every year, and some units have other limits. Always check the current CPW brochure before you buy or apply.</p>
 
-  </header>
+    <h2>Why 2025 looks different</h2>
+    <p>
+      Through 2024, CPW reported hunters and harvest for each unit. From 2025, it reports them for each
+      hunt instead, and one hunt can cover many units. So for 2025 you'll see the hunts you could choose in a
+      unit, and each hunt's numbers are for all of its units together.
+    </p>
+    <p>
+      Each hunt has a code. <strong>DE003O1A</strong> is <strong>D</strong>eer, <strong>E</strong>ither
+      sex, unit <strong>003</strong>, season <strong>O1</strong>, <strong>A</strong>rchery. The code names
+      only one unit, so tap the hunt to see every unit it covers.
+    </p>
 
-  <main class="max-w-4xl mx-auto w-full px-4 py-10">
-    
-    <!-- Introduction Section -->
-    <section class="mb-10">
-      <div class="flex items-center gap-4 mb-6">
-        <img src="/static/icons/map.png" alt="Map Icon" class="w-auto h-20" />
-        <h1 class="text-4xl font-bold text-hk-primary">How to Use HerdKnowledge</h1>
-      </div>
-      <p class="text-lg text-hk-text mb-4">
-        HerdKnowledge lets you ask questions about Colorado Parks and Wildlife hunting data in plain English. 
-        No more scanning through PDFs on government websites, just ask what you need to know and get instant answers 
-        about harvest and population data.
-      </p>
-      <div class="bg-hk-secondary bg-opacity-20 rounded-lg p-4 border-l-4 border-hk-primary">
-        <p class="text-hk-text">
-          <strong>Data Source:</strong> This database contains Colorado Parks and Wildlife bow hunting 
-          harvest and population data for elk, deer, and pronghorn from 2019-2024.
-        </p>
-      </div>
-    </section>
+    <h2>Ask a question</h2>
+    <p>
+      The suggested questions change with what you're looking at. You can also type your own. It
+      works best when you name the animal, the year, the unit and the take type:
+    </p>
+    <ul>
+      <li>How many rifle elk hunters were in unit 12 each year?</li>
+      <li>Which 5 units had the most muzzleloader deer hunters in 2024?</li>
+      <li>What elk hunts can I do with a bow in unit 12 in 2025?</li>
+      <li>How has the White River elk herd changed since 2019?</li>
+    </ul>
+    <p>
+      Typed questions are sent to an AI service, which turns them into a database search, so don't
+      include personal details. The AI can misunderstand, so compare important answers with the map.
+    </p>
 
-    <!-- Available Datasets Section -->
-    <section class="mb-10">
-      <h2 class="text-3xl font-semibold text-hk-primary mb-6">Available Datasets</h2>
-      
-      <div class="space-y-6">
-        <!-- Population Data -->
-        <div class="bg-white rounded-lg shadow-md p-6 border border-hk-secondary">
-          <h3 class="text-2xl font-semibold text-hk-accent mb-3">Population Data</h3>
-          <p class="text-hk-text mb-4">
-            The <code class="bg-hk-background px-2 py-1 rounded text-sm">population</code> table 
-            contains post-hunt population estimates and demographic information.
-          </p>
-          <div class="bg-hk-background rounded p-4 mb-4">
-            <p class="text-sm font-semibold text-hk-accent mb-2">Available Fields:</p>
-            <ul class="list-disc list-inside space-y-1 text-sm text-hk-text">
-              <li><strong>state</strong> - State code (e.g., 'co' for Colorado)</li>
-              <li><strong>species</strong> - Species name ('elk', 'deer', or 'pronghorn')</li>
-              <li><strong>herd_name</strong> - Specific herd identifier</li>
-              <li><strong>post_hunt_estimate</strong> - Population count after hunting season</li>
-              <li><strong>male_female_ratio</strong> - Gender ratio in the population</li>
-              <li><strong>year</strong> - Year of the data (2019-2024)</li>
-              <li><strong>unit</strong> - Game management unit number</li>
-            </ul>
-          </div>
-        </div>
-
-        <!-- Harvest Data -->
-        <div class="bg-white rounded-lg shadow-md p-6 border border-hk-secondary">
-          <h3 class="text-2xl font-semibold text-hk-accent mb-3">Harvest Data</h3>
-          <p class="text-hk-text mb-4">
-            The <code class="bg-hk-background px-2 py-1 rounded text-sm">harvest</code> table 
-            contains detailed harvest statistics including success rates and hunter participation.
-          </p>
-          <div class="bg-hk-background rounded p-4 mb-4">
-            <p class="text-sm font-semibold text-hk-accent mb-2">Available Fields:</p>
-            <ul class="list-disc list-inside space-y-1 text-sm text-hk-text">
-              <li><strong>state</strong> - State code (e.g., 'co' for Colorado)</li>
-              <li><strong>species</strong> - Species name ('elk', 'deer', or 'pronghorn')</li>
-              <li><strong>year</strong> - Year of the data (2019-2024)</li>
-              <li><strong>season</strong> - Hunting season identifier</li>
-              <li><strong>unit</strong> - Game management unit number</li>
-              <li><strong>adult_male</strong> - Number of adult males harvested</li>
-              <li><strong>adult_female</strong> - Number of adult females harvested</li>
-              <li><strong>young</strong> - Number of young animals harvested</li>
-              <li><strong>total_harvest</strong> - Total animals harvested</li>
-              <li><strong>total_hunters</strong> - Number of hunters</li>
-              <li><strong>percent_success</strong> - Success rate percentage</li>
-              <li><strong>total_rec_days</strong> - Total recreation days</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Getting the Most from Your Queries Section -->
-    <section class="mb-10" id="getting-the-most">
-      <h2 class="text-3xl font-semibold text-hk-primary mb-6">Getting the Most from Your Queries</h2>
-      <p class="text-hk-text mb-4">
-        To get the most accurate and useful results, be specific in your questions by including 
-        the following filters:
-      </p>
-      <div class="grid md:grid-cols-2 gap-4">
-        <div class="bg-white rounded-lg shadow-md p-4 border border-hk-secondary">
-          <h4 class="font-semibold text-hk-accent mb-2">State</h4>
-          <p class="text-sm text-hk-text">Use "Colorado" or "CO" (data is primarily Colorado)</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-md p-4 border border-hk-secondary">
-          <h4 class="font-semibold text-hk-accent mb-2">Species</h4>
-          <p class="text-sm text-hk-text">Specify "elk", "deer", or "pronghorn"</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-md p-4 border border-hk-secondary">
-          <h4 class="font-semibold text-hk-accent mb-2">Year</h4>
-          <p class="text-sm text-hk-text">Use years 2019-2024</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-md p-4 border border-hk-secondary">
-          <h4 class="font-semibold text-hk-accent mb-2">Season</h4>
-          <p class="text-sm text-hk-text">Specify hunting season (for harvest data)</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-md p-4 border border-hk-secondary md:col-span-2">
-          <h4 class="font-semibold text-hk-accent mb-2">Unit</h4>
-          <p class="text-sm text-hk-text">Game management unit number (e.g., unit 10, unit 20)</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Example Queries Section -->
-    <section class="mb-10">
-      <h2 class="text-3xl font-semibold text-hk-primary mb-6">Example Queries</h2>
-      
-      <!-- Population Examples -->
-      <div class="mb-8">
-        <h3 class="text-2xl font-semibold text-hk-accent mb-4">Population Examples</h3>
-        <div class="space-y-3">
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"What is the population of elk in Colorado for 2024 in unit 10?"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Show me deer population estimates for 2023"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"What are the elk populations by unit in Colorado for 2022?"</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Harvest Examples -->
-      <div class="mb-8">
-        <h3 class="text-2xl font-semibold text-hk-accent mb-4">Harvest Examples</h3>
-        <div class="space-y-3">
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"What is the elk harvest in Colorado for 2024 in unit 10?"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Show me deer harvest statistics for 2023"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"What was the total harvest and success rate for pronghorn in 2022?"</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Combined Examples -->
-      <div class="mb-8">
-        <h3 class="text-2xl font-semibold text-hk-accent mb-4">Combined Examples</h3>
-        <div class="space-y-3">
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"What is the population of elk in Colorado for 2024 in unit 10 and what are the elk harvest statistics?"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Compare elk population and harvest data for Colorado unit 10 in 2023"</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Filtered Examples -->
-      <div class="mb-8">
-        <h3 class="text-2xl font-semibold text-hk-accent mb-4">Filtered Examples</h3>
-        <div class="space-y-3">
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Elk harvest in Colorado for 2023 by unit"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Deer population estimates for Colorado in 2022"</p>
-          </div>
-          <div class="bg-white rounded-lg shadow-md p-4 border-l-4 border-hk-link">
-            <p class="text-hk-text font-mono text-sm">"Pronghorn harvest statistics for 2024"</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Data Scope & Limitations Section -->
-    <section class="mb-10">
-      <h2 class="text-3xl font-semibold text-hk-primary mb-6">Data Scope & Limitations</h2>
-      <div class="bg-hk-secondary bg-opacity-20 rounded-lg p-6 border-l-4 border-hk-primary">
-        <ul class="space-y-3 text-hk-text">
-          <li class="flex items-start">
-            <span class="text-hk-primary mr-2">•</span>
-            <span><strong>Source:</strong> Colorado Parks and Wildlife bow hunting data only</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-hk-primary mr-2">•</span>
-            <span><strong>Time Range:</strong> 2019-2024</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-hk-primary mr-2">•</span>
-            <span><strong>Species:</strong> elk, deer, and pronghorn</span>
-          </li>
-          <li class="flex items-start">
-            <span class="text-hk-primary mr-2">•</span>
-            <span><strong>Hunting Method:</strong> Bow hunting only</span>
-          </li>
-        </ul>
-      </div>
-      <div class="mt-6 bg-white rounded-lg shadow-md p-6 border border-hk-secondary">
-        <h3 class="text-xl font-semibold text-hk-accent mb-3">How It Works</h3>
-        <p class="text-hk-text mb-3">
-          I've pulled in all the available archery season harvest and population PDFs for elk, deer, and pronghorn 
-          from Colorado Parks and Wildlife into the database. Using natural language processing, I've made all 
-          that data easy to search. No more scanning through hundreds of pages on government websites.
-        </p>
-        <p class="text-hk-text mb-3">
-          Simply ask your questions in plain English and get instant answers. The system automatically:
-        </p>
-        <ul class="list-disc list-inside space-y-2 text-hk-text">
-          <li>Understands your questions and finds the right data</li>
-          <li>Filters results by species, year, state, and unit when you specify them</li>
-          <li>Returns clear, organized data tables</li>
-          <li>Limits results to keep responses manageable</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Back to Home Link -->
-    <div class="text-center mt-10">
-      <a href="/" class="inline-block bg-hk-link text-white px-6 py-3 rounded-lg font-semibold hover:bg-orange-700 transition-colors">
-        Try It Now
-      </a>
-    </div>
-
+    <h2>Good to know</h2>
+    <ul>
+      <li>Hunter and harvest numbers are CPW's estimates from hunter surveys, not exact counts.</li>
+      <li>Deer "season choice" hunters aren't in the 2019 and 2020 numbers.</li>
+      <li>Unit boundaries are simplified. Never use this map to find a boundary in the field.</li>
+    </ul>
+    <a class="button" href="/">Explore the map</a>
   </main>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        const toggleBtn = document.getElementById('mobile-menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        toggleBtn.addEventListener('click', function () {
-        mobileMenu.classList.toggle('hidden');
-        });
-    });
-  </script>
-
-</body>
-</html>
+{% endblock %}

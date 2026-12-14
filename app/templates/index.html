@@ -1,23 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HerdKnowledge: Colorado elk, deer and pronghorn by unit</title>
-  <meta name="description" content="Scout Colorado big game units: hunting pressure, harvest, success rates, herd sizes and over-the-counter tags, from Colorado Parks and Wildlife reports.">
-  <link rel="icon" type="image/png" href="/static/home/favicon.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+{% extends "base.html" %}
+
+{% block title %}HerdKnowledge: Colorado elk, deer and pronghorn by unit{% endblock %}
+{% block description %}Scout Colorado big game units: hunting pressure, harvest, success rates, herd sizes and over-the-counter tags, from Colorado Parks and Wildlife reports.{% endblock %}
+{% block head %}
   <link rel="stylesheet" href="/static/home/home.css">
   <script type="module" src="/static/home/home.js"></script>
-</head>
-<body>
-  <header>
-    <div class="page">
-      <a href="/"><img src="/static/home/brand_name.webp" alt="HerdKnowledge" width="446" height="88"></a>
-      <nav><a href="/about">About</a><a href="/how-to">How to use</a></nav>
-    </div>
-  </header>
+{% endblock %}
 
+{% block content %}
   <main id="main" class="page">
     <h1 class="sr-only">Colorado big game harvest and herds by unit</h1>
 
@@ -67,11 +57,6 @@
     </section>
     <noscript>This page needs JavaScript to show the map and numbers.</noscript>
   </main>
+{% endblock %}
 
-  <footer class="page">
-    Statistics, hunt codes and unit boundaries: Colorado Parks and Wildlife. Boundaries are
-    simplified for display, so check CPW's maps and brochure before you hunt.
-  </footer>
-  <div id="tip" hidden></div>
-</body>
-</html>
+{% block after %}<div id="tip" hidden></div>{% endblock %}
