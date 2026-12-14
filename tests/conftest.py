@@ -70,5 +70,8 @@ def client(monkeypatch):
 
     from fastapi.testclient import TestClient
     from app.main import app
+    from app import ask_limit
+
+    ask_limit._asked.clear()
 
     return TestClient(app)
