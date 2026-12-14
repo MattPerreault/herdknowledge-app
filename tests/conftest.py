@@ -29,6 +29,21 @@ with duckdb.connect(_DB_PATH) as conn:
             ('co', 'elk', 2024, 'archery', 12, 90, 60, 1, 151, 576, 26, 3000),
             ('co', 'elk', 2024, 'rifle', 12, 500, 0, 0, 500, 900, 56, 4000);
 
+        CREATE TABLE hunt_code_harvest (
+            state VARCHAR, species VARCHAR, year INT, hunt_code VARCHAR, take_type VARCHAR,
+            sex VARCHAR, season VARCHAR, over_the_counter BOOLEAN, few_responses BOOLEAN,
+            total_harvest INT, total_hunters INT
+        );
+        INSERT INTO hunt_code_harvest VALUES
+            ('co', 'elk', 2025, 'EE012O1A', 'archery', 'either', 'O1', false, false, 137, 548),
+            ('co', 'elk', 2025, 'EM682P5R', 'rifle', 'male', 'P5', false, true, 9, 60);
+
+        CREATE TABLE hunt_code_units (
+            state VARCHAR, species VARCHAR, year INT, hunt_code VARCHAR, unit INT
+        );
+        INSERT INTO hunt_code_units VALUES
+            ('co', 'elk', 2025, 'EE012O1A', 23), ('co', 'elk', 2025, 'EE012O1A', 12);
+
         CREATE TABLE population_production (
             state VARCHAR, species VARCHAR, dau VARCHAR, herd_name VARCHAR,
             post_hunt_estimate BIGINT, male_female_ratio DOUBLE, year INT, unit INT

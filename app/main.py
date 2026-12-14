@@ -4,6 +4,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 import logging
+from decimal import Decimal
 
 from app.bootstrap import fetch_duckdb_from_s3
 from app.database import run_query
@@ -30,52 +31,35 @@ def read_form(request: Request):
     return templates.TemplateResponse(request, "index.html")
 
 
-def render_result(request: Request, question: str, columns=(), rows=(), error=None):
-    return templates.TemplateResponse(
-        request,
-        "partials/result.html",
-        {"question": question, "columns": columns, "rows": rows, "error": error},
-    )
-
-
-@app.post("/ask", response_class=HTMLResponse)
-def ask_question(request: Request, question: str = Form(...)):
+@app.post("/ask")
+def ask_question(question: str = Form(...)) -> dict:
+    """Answers a typed question with a table. `error` is a message to show, or None."""
     if not is_safe_question(question):
-        return render_result(
-            request,
-            question,
-            error="Unsafe question detected. Please rephrase your question.",
-        )
+        return failed("Unsafe question detected. Please rephrase your question.")
 
     try:
         sql = generate_sql_from_question(question)
     except SQLGenerationError:
         logger.exception("SQL generation failed")
-        return render_result(
-            request,
-            question,
-            error="Search is temporarily unavailable. Please try again shortly.",
-        )
+        return failed("Search is temporarily unavailable. Please try again shortly.")
 
     if not is_safe_sql(sql):
         logger.warning("Rejected SQL: %s", sql)
-        return render_result(
-            request,
-            question,
-            error="Unsafe SQL detected. Please rephrase your question.",
-        )
+        return failed("Unsafe SQL detected. Please rephrase your question.")
 
     try:
         columns, rows = run_query(DB_PATH, sql)
     except Exception:
         logger.exception("Query failed: %s", sql)
-        return render_result(
-            request,
-            question,
-            error="We couldn't answer that question. Try rephrasing it.",
-        )
+        return failed("We couldn't answer that question. Try rephrasing it.")
 
-    return render_result(request, question, columns, rows)
+    # Decimals would be sent as text, which the table can't sort as numbers.
+    rows = [[float(v) if isinstance(v, Decimal) else v for v in row] for row in rows]
+    return {"columns": columns, "rows": rows, "error": None}
+
+
+def failed(message: str) -> dict:
+    return {"columns": [], "rows": [], "error": message}
 
 
 @app.get("/api/{state}/{species}")
