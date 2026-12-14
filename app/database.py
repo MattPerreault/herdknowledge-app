@@ -15,15 +15,17 @@ CONNECTION_CONFIG = {
 }
 
 
-def run_query(db_path: str, sql: str) -> tuple[list[str], list[tuple]]:
+def run_query(
+    db_path: str, sql: str, parameters: list | None = None, max_rows: int | None = MAX_ROWS
+) -> tuple[list[str], list[tuple]]:
     """Runs a query with no write or file access. Returns column names and rows."""
     with duckdb.connect(db_path, read_only=True, config=CONNECTION_CONFIG) as conn:
         timer = threading.Timer(QUERY_TIMEOUT_SECONDS, conn.interrupt)
         timer.start()
         try:
-            cursor = conn.execute(sql)
+            cursor = conn.execute(sql, parameters)
             columns = [desc[0] for desc in cursor.description]
-            rows = cursor.fetchmany(MAX_ROWS)
+            rows = cursor.fetchall() if max_rows is None else cursor.fetchmany(max_rows)
         finally:
             timer.cancel()
             timer.join()

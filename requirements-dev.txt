@@ -1,3 +1,7 @@
 -r requirements.txt
 pytest==9.2.0
 httpx==0.29.0
+
+# Only for scripts/build_map.py
+pyproj==3.8.0
+shapely==2.2.0
