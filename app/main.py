@@ -6,6 +6,7 @@ from fastapi.templating import Jinja2Templates
 import logging
 from decimal import Decimal
 
+from app.ask_limit import count_question, visitor_of
 from app.bootstrap import fetch_duckdb_from_s3
 from app.database import run_query
 from app.herd_data import load_species
@@ -13,6 +14,8 @@ from app.nl2sql import SQLGenerationError, generate_sql_from_question
 from app.safe_sql import is_safe_sql, is_safe_question
 
 logger = logging.getLogger("uvicorn.error")
+
+MAX_QUESTION_LENGTH = 300  # the same as the box on the page
 
 DB_PATH = fetch_duckdb_from_s3()
 
@@ -32,10 +35,15 @@ def read_form(request: Request):
 
 
 @app.post("/ask")
-def ask_question(question: str = Form(...)) -> dict:
+def ask_question(request: Request, question: str = Form(...)) -> dict:
     """Answers a typed question with a table. `error` is a message to show, or None."""
+    if len(question) > MAX_QUESTION_LENGTH:
+        return failed(f"Please keep your question under {MAX_QUESTION_LENGTH} characters.")
     if not is_safe_question(question):
         return failed("Unsafe question detected. Please rephrase your question.")
+    if limit_message := count_question(visitor_of(request)):
+        logger.warning("AI question limit reached: %s", limit_message)
+        return failed(limit_message)
 
     try:
         sql = generate_sql_from_question(question)
