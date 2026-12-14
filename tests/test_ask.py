@@ -41,8 +41,8 @@ def test_success_shows_rows(ask):
     assert "total_harvest" in html and ">9</td>" in html
     assert "No results found" not in html
     assert sent["model"] == "gpt-6-luna"
-    assert "harvest_production" in sent["instructions"]
-    assert "population_production" in sent["instructions"]
+    for table in ("harvest_production", "population_production", "hunt_code_harvest"):
+        assert table in sent["instructions"]
 
 
 def test_model_can_be_overridden(ask, monkeypatch):
