@@ -29,6 +29,8 @@ Match its look and behavior. Leave out layouts A and B and the bar that switches
 6. Boundaries are a simplified file kept in this repo, taken from CPW's public layer
    ("CPW GMU Boundary (Big Game)" in `CPWAdminData`), with a script to refresh it. The site
    never calls CPW while someone is using it. CPW is credited on the page.
+   Herds are outlined from the units listed in that year's report, not from CPW's herd map
+   layer, which only shows the current herd areas.
 
 **Side panel**
 7. Statewide figures at first. For a unit: harvest, hunters, CPW's printed success rate,
@@ -50,8 +52,8 @@ Match its look and behavior. Leave out layouts A and B and the bar that switches
 15. Values from the database or AI are escaped before they are shown.
 
 ## Tasks
-- [ ] A. Boundary file and refresh script
-- [ ] B. Data endpoint with everything the page needs for a species, plus tests
+- [x] A. Boundary file and refresh script
+- [x] B. Data endpoint with everything the page needs for a species, plus tests
 - [ ] C. Home page: choices, map and side panel (after A, B)
 - [ ] D. Questions and table panel, with suggested questions (after C)
 - [ ] E. Connect typed questions to `/ask` (after D)
